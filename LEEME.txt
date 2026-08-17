@@ -1,0 +1,255 @@
+=====================================================================
+  AVISO COMIDA
+  Tu mamá toca un botón en el celular y la compu de la oficina suena.
+=====================================================================
+
+Cómo funciona
+-------------
+En la PC de la oficina queda corriendo un programita chiquito que
+escucha en la red de casa. El celular abre una página con botones
+grandes; al tocar uno, la PC hace sonar una alarma.
+
+SOLO SUENA. No aparece ninguna ventana, ni cartel, ni notificación,
+justamente para no interrumpir el juego ni robarle el foco a lo que
+esté haciendo en pantalla.
+
+No usa internet, no necesita cuentas ni apps, y no manda nada afuera
+de la casa. Todo pasa entre el celular y la PC por la WiFi.
+
+La página tiene UN SOLO botón, grande, que ocupa casi toda la
+pantalla del celular. Se toca sin necesidad de mirar.
+
+Al tocarlo suena en la PC: un pitido corto y después una VOZ que
+llama a Walter por su nombre. Hay 7 frases grabadas, elige una al
+azar en cada pulsación y nunca repite la misma dos veces seguidas.
+Voces argentinas (Elena y Tomás). Se dice UNA sola vez.
+
+Las 7 frases del aviso de comida:
+
+   1  (Elena)  Walter, ya está la comida.
+   2  (Elena)  Walter, la comida está servida. Vení cuando puedas.
+   3  (Tomás)  Ya está la comida, Walter. Guardá tranquilo y vení.
+   4  (Tomás)  Ya está la comida, Walter. Pausá esa partida.
+   5  (Elena)  Walter, está lista la comida. Te esperamos en la mesa.
+   6  (Tomás)  Walter, la comida está en la mesa. Después seguís.
+   7  (Elena)  La comida está en la mesa, Walter. Vení cuando termines.
+
+Duran entre 2,5 y 5,2 segundos cada una.
+
+Si alguna no te gusta, borrá el archivo y listo: el script usa las que
+encuentre. Podés dejar 3, dejar 7, o agregar una octava.
+
+
+=====================================================================
+  PASO 1 - En la PC de la oficina (una sola vez)
+=====================================================================
+
+1. Copiar TODA esta carpeta a la PC de tu papá.
+   Un buen lugar:  C:\AvisoComida
+   (evitar dejarla en Descargas o en el escritorio de otro usuario)
+
+2. Clic derecho en  Instalar.bat  >  "Ejecutar como administrador".
+   Aceptar el cartel azul de Windows.
+
+3. Al terminar, la ventana muestra la dirección. En esta casa la PC
+   de la oficina tiene la IP fija 192.168.0.49, así que tiene que
+   decir:
+
+       http://192.168.0.49:8080
+
+   Si muestra otra cosa, algo pasó con la reserva de IP en el router:
+   usá la que muestre y revisá el router después.
+
+Eso deja el aviso andando y configurado para arrancar solo cada vez
+que se prende la PC.
+
+
+=====================================================================
+  PASO 2 - En el celular de tu mamá (una sola vez)
+=====================================================================
+
+1. Conectar el celular a la MISMA WiFi de casa.
+
+2. Abrir Chrome y escribir:
+
+       192.168.0.49:8080
+
+   (no hace falta poner el http://, Chrome lo agrega solo)
+   Deberían aparecer los botones.
+
+3. Tocar los 3 puntitos (arriba a la derecha) >
+   "Agregar a pantalla principal"  /  "Instalar aplicación".
+
+Queda un ícono en la pantalla de inicio. Lo toca, aparecen los
+botones, toca "¡La comida está lista!" y listo.
+
+
+=====================================================================
+  ANTIVIRUS (Kaspersky, Norton, Avast, etc.)
+=====================================================================
+
+Un script de PowerShell que abre un puerto es exactamente el tipo de
+cosa que los antivirus miran con lupa. Es muy probable que el
+antivirus lo bloquee o lo ponga en cuarentena, en silencio.
+
+Si instalaste todo y igual no funciona, casi seguro es esto.
+
+Qué hacer: agregar una EXCLUSIÓN para la carpeta entera
+(C:\AvisoComida). En Kaspersky:
+
+   Configuración > Amenazas y exclusiones > Administrar exclusiones
+   > Agregar > elegir la carpeta C:\AvisoComida
+
+Y también permitir la aplicación en:
+
+   Configuración > Amenazas y exclusiones >
+   Especificar aplicaciones de confianza > Agregar >
+   C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+
+(Ese último paso es más amplio de lo ideal. Si preferís no tocarlo,
+probá primero solo con la exclusión de carpeta.)
+
+Ojo: el antivirus también puede tener su propio firewall, aparte del
+de Windows. Si sigue sin andar, buscá en Kaspersky la sección de
+Firewall / Red y permití las conexiones entrantes al puerto 8080.
+
+
+=====================================================================
+  IMPORTANTE: que la dirección no cambie
+=====================================================================
+
+El router le da la IP a la PC y cada tanto puede cambiarla. Si un día
+deja de funcionar, casi seguro es por eso.
+
+La solución definitiva (10 minutos, una sola vez) es reservarle la IP
+a la PC en el router:
+
+  - Entrar al router (normalmente http://192.168.1.1 o
+    http://192.168.0.1) con el usuario y clave que están en la
+    etiqueta del aparato.
+  - Buscar "DHCP" > "Reserva de IP" / "IP estática" / "DHCP binding".
+  - Elegir la PC de la oficina de la lista y fijarle la IP que
+    mostró el instalador.
+
+Solución rápida mientras tanto: en la PC, abrir el archivo
+Direccion.txt de esta carpeta; ahí siempre está la dirección
+actualizada al último arranque.
+
+
+=====================================================================
+  Que se escuche por encima del juego
+=====================================================================
+
+Este es el punto más delicado: el aviso sale por el mismo parlante o
+auricular que el juego, y compite con él.
+
+- Subir el volumen general de la PC.
+- En el Mezclador de volumen de Windows (clic derecho en el ícono del
+  parlante > "Abrir mezclador de volumen"), se puede BAJAR el volumen
+  del juego sin bajar el del sistema. Así el aviso resalta.
+- Si el juego se escucha muy fuerte, lo mejor es poner un sonido
+  propio más fuerte y más largo (ver "Cambiar el sonido" acá abajo).
+- Que la PC no se suspenda: Configuración > Sistema > Inicio/apagado >
+  Suspensión > "Nunca" (al menos mientras está enchufada).
+  Si la PC está suspendida o apagada, el aviso no llega.
+
+
+=====================================================================
+  Probar sin el celular
+=====================================================================
+
+Desde la misma PC, abrir el navegador en:
+
+    http://localhost:8080
+
+Tocar un botón: debería sonar.
+
+
+=====================================================================
+  Cambiar el sonido (sin tocar código)
+=====================================================================
+
+VARIOS SONIDOS AL AZAR
+----------------------
+Si en vez de uno ponés varios numerados, elige uno distinto al azar
+en cada pulsación. Es lo que está hecho para la comida:
+
+    sonido-comida-1.wav
+    sonido-comida-2.wav
+    ...
+    sonido-comida-7.wav
+
+Para AGREGAR una frase: poné un sonido-comida-8.wav y listo.
+Para SACAR una: borrá el archivo.
+No hay que tocar una línea de código; el script mira qué archivos hay
+cada vez que arranca.
+
+La numeración no tiene que ser corrida: si borrás el 3, los demás
+siguen funcionando igual.
+
+Los archivos tienen que ser .wav (no sirve .mp3). Para convertir se
+puede usar cualquier conversor online, o el Grabador de sonidos de
+Windows.
+
+Después de agregar o sacar archivos, reiniciar la PC (o correr
+Instalar.bat otra vez) para que tome los cambios.
+
+
+=====================================================================
+  Otros cambios
+=====================================================================
+
+Todo lo demás está en AvisoComida.ps1, se abre con el Bloc de notas:
+
+- Cuántas veces se repite cada sonido: la tabla $Mensajes, el campo
+  'Veces'.
+- El texto de los botones: más abajo, en la sección de la página.
+- El puerto: se cambia con  -Puerto 9000  al llamar al script.
+  Si lo cambiás, hay que correr Instalar.bat de nuevo.
+
+Nota para quien edite el archivo: AvisoComida.ps1 está escrito a
+propósito sin acentos ni emojis (los de la página van como &aacute;,
+&iexcl;, etc). PowerShell 5.1 lee mal los acentos si el archivo no
+tiene BOM, y el BOM se pierde fácil al copiar o editar. Si agregás
+texto con acentos directamente en el .ps1, guardalo como
+"UTF-8 con BOM" o vas a ver caracteres raros.
+
+
+=====================================================================
+  Sacar todo
+=====================================================================
+
+Clic derecho en  Desinstalar.bat  >  "Ejecutar como administrador".
+Eso frena el aviso, saca la regla del Firewall y el arranque
+automático. Después se puede borrar la carpeta.
+
+
+=====================================================================
+  Si no anda
+=====================================================================
+
+"No se pudo avisar / no carga la página"
+
+  - ¿El celular está en la MISMA WiFi? (no en datos móviles, y no en
+    una red de invitados separada)
+  - ¿La PC está prendida y despierta?
+  - ¿La IP sigue siendo la misma? Revisar Direccion.txt en la PC.
+  - ¿El antivirus lo bloqueó? Ver la sección ANTIVIRUS más arriba.
+  - ¿La red de la PC está marcada como "Pública"? El instalador avisa
+    si es así. Hay que cambiarla a "Privada" en:
+    Configuración > Red e Internet > WiFi > (tu red) > Perfil de red
+    privado.
+
+"Carga la página y dice Aviso enviado, pero no suena"
+
+  - Revisar el volumen y el Mezclador de volumen (ver más arriba).
+  - Si usa auriculares, el sonido sale por los auriculares.
+  - Probar desde la propia PC con http://localhost:8080
+
+"No arranca solo al prender la PC"
+
+  - Correr Instalar.bat como administrador de nuevo.
+  - Verificar que exista el acceso directo: tecla Windows + R,
+    escribir  shell:startup  y buscar "Aviso Comida".
+  - Si desapareció solo, lo más probable es que el antivirus lo haya
+    puesto en cuarentena.
