@@ -1,2 +1,33 @@
 # Lo genera el propio programa al arrancar y cambia segun la PC.
 Direccion.txt
+
+# Claves y secretos (por ejemplo una clave de API para generar voces).
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.ppk
+id_rsa*
+id_ed25519*
+*credentials*
+*token*
+*secret*
+
+# Datos locales, logs y respaldos.
+*.db
+*.sqlite*
+*.db-journal
+*.log
+*.bak
+
+# Carpetas de editores y asistentes.
+.claude/
+.vs/
+.vscode/
+.idea/
+
+# Frases generadas para escuchar antes de instalarlas, y los audios crudos de Google.
+voces-nuevas/

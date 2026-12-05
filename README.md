@@ -41,6 +41,8 @@ segundos no bloquea el bucle que atiende las peticiones.
 | `Desinstalar.bat` / `.ps1` | Revierte todo |
 | `Diagnostico.bat` / `.ps1` | Revisa por qué no anda |
 | `sonido-comida-N.wav` | Las 7 frases |
+| `Generar-Voces.py` | Genera las frases con las voces de Google (se corre en otra PC) |
+| `frases-comida.txt` | Texto, voz y estilo de cada frase |
 | `LEEME.txt` | Instructivo completo, en castellano |
 
 ## Instalación
@@ -54,12 +56,34 @@ Los detalles y la solución de problemas están en `LEEME.txt`.
 
 ## Los sonidos
 
-Las siete frases se generaron con `edge-tts` usando las voces
-neuronales argentinas `es-AR-ElenaNeural` y `es-AR-TomasNeural`, con
-un pitido de dos tonos adelante, silencio recortado en ambas puntas y
-normalización de volumen.
+Las siete frases se generaron con Gemini TTS (voces Sulafat, Algieba
+y Achird, con estilo rioplatense), con un pitido de dos tonos
+adelante, silencio recortado en ambas puntas y normalización de
+volumen. Las versiones anteriores, hechas con `edge-tts`, quedan en el
+historial de git.
 
-Para cambiarlas no hace falta tocar código: el script levanta todos
+### Generarlas con las voces de Google
+
+`Generar-Voces.py` las rehace con Gemini TTS (`gemini-3.8-flash-tts`).
+Se corre en **otra** computadora: la PC de la oficina sigue sin usar
+internet y solo reproduce los `.wav` resultantes.
+
+1. Sacar una clave en <https://aistudio.google.com/apikey> y ponerla en
+   un `.env` en esta carpeta: `GEMINI_API_KEY=...` (está en el
+   `.gitignore`).
+2. Editar las frases en `frases-comida.txt` (`voz | estilo | texto`).
+3. `python Generar-Voces.py`: genera en `voces-nuevas/` las que falten.
+4. Escucharlas y, si gustan, `python Generar-Voces.py --instalar`.
+
+El plan gratis da pocas voces por día (alrededor de 10, y 3 por
+minuto). El script guarda cada audio apenas llega, nunca repite un
+pedido ya hecho y, si se acaba el cupo, se detiene: al día siguiente se
+vuelve a correr y sigue donde quedó. Otras opciones: `--max N`,
+`--rehacer N`, `--solo-procesar` (rearma pitido y volumen sin pedir
+nada) y `--listar-voces` (voces con acento argentino de la biblioteca
+extendida). Necesita Python y ffmpeg, sin paquetes extra.
+
+Para cambiarlas a mano no hace falta tocar código: el script levanta todos
 los `sonido-comida-*.wav` que encuentre en la carpeta y elige uno al
 azar, evitando repetir el de la vez anterior. Agregar una frase es
 poner un archivo más; sacarla, borrarlo.

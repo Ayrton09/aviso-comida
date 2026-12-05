@@ -22,19 +22,20 @@ pantalla del celular. Se toca sin necesidad de mirar.
 Al tocarlo suena en la PC: un pitido corto y después una VOZ que
 llama a Walter por su nombre. Hay 7 frases grabadas, elige una al
 azar en cada pulsación y nunca repite la misma dos veces seguidas.
-Voces argentinas (Elena y Tomás). Se dice UNA sola vez.
+Voces de Google (Gemini), en castellano rioplatense. Se dice UNA
+sola vez.
 
 Las 7 frases del aviso de comida:
 
-   1  (Elena)  Walter, ya está la comida.
-   2  (Elena)  Walter, la comida está servida. Vení cuando puedas.
-   3  (Tomás)  Ya está la comida, Walter. Guardá tranquilo y vení.
-   4  (Tomás)  Ya está la comida, Walter. Pausá esa partida.
-   5  (Elena)  Walter, está lista la comida. Te esperamos en la mesa.
-   6  (Tomás)  Walter, la comida está en la mesa. Después seguís.
-   7  (Elena)  La comida está en la mesa, Walter. Vení cuando termines.
+   1  (Sulafat)  Walter, ya está la comida.
+   2  (Sulafat)  Walter, la comida está servida. Vení cuando puedas.
+   3  (Algieba)  Ya está la comida, Walter. Guardá tranquilo y vení.
+   4  (Algieba)  Ya está la comida, Walter. Pausá esa partida.
+   5  (Achird)   Walter, está lista la comida. Te esperamos en la mesa.
+   6  (Algieba)  Walter, la comida está en la mesa. Después seguís.
+   7  (Sulafat)  La comida está en la mesa, Walter. Vení cuando termines.
 
-Duran entre 2,5 y 5,2 segundos cada una.
+Duran entre 2,3 y 4,2 segundos cada una.
 
 Si alguna no te gusta, borrá el archivo y listo: el script usa las que
 encuentre. Podés dejar 3, dejar 7, o agregar una octava.
