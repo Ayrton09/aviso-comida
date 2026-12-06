@@ -1,111 +1,125 @@
 # Aviso Comida
 
-Mi mamá toca un botón en el celular y la computadora de mi papá, en la
-oficina, dice en voz alta que la comida está lista. Así no hay que
-gritarle desde la cocina.
+**Español** · [English](README.en.md)
 
-- **Un solo botón** grande en el celular, que se toca sin mirar.
-- **Solo audio** en la PC: un pitido y una de 7 frases con voz, elegida
-  al azar y sin repetir la anterior. No abre ventanas ni
-  notificaciones, para no sacarlo del juego.
-- **Sin internet, sin cuentas, sin apps.** Todo pasa por la WiFi de
-  casa entre el celular y la PC.
+Un botón en el celular hace que la PC de otra habitación diga en voz
+alta que la comida está lista. Así no hay que gritar desde la cocina.
+
+Lo hice para mi casa: mi mamá lo toca y suena la computadora de mi
+papá, en la oficina, aunque esté con auriculares o en medio de un
+juego.
+
+- **Un solo botón**, grande, que se toca sin mirar.
+- **Solo audio en la PC:** un pitido y una frase con voz, elegida al
+  azar y sin repetir la anterior. No abre ventanas ni notificaciones,
+  así no saca a nadie de un juego en pantalla completa.
+- **Sin internet, sin cuentas, sin apps.** El celular y la PC se
+  hablan por la WiFi de casa.
+- **Nada que instalar:** usa PowerShell, que ya viene con Windows.
 
 ```
-Celular (navegador)  ──HTTP──>  PC de la oficina
-   un botón                     AvisoComida.ps1 ──> pitido + frase .wav
+Celular (navegador)  ──WiFi──>  PC  ──>  pitido + "¡Ya está la comida!"
 ```
 
-## Requisitos
-
-- **PC que avisa:** Windows 10 u 11 con PowerShell 5.1, el que viene
-  con Windows. No hace falta instalar nada más.
-- **Celular:** cualquier navegador, conectado a la misma WiFi.
-- **Solo para generar voces nuevas:** otra PC con Python 3.8+ y
-  ffmpeg, y una clave gratis de Google AI Studio.
+> [!NOTE]
+> **Las frases que trae son genéricas.** Las de mi casa dicen el
+> nombre de mi papá y no están en el repo. Si querés que digan un
+> nombre, ver [Personalizar](#personalizar).
 
 ## Instalación
 
-1. Copiar la carpeta en la PC de la oficina, en un lugar donde no se
-   borre (por ejemplo `C:\AvisoComida` o el Escritorio).
-2. Clic derecho en `Instalar.bat` → **Ejecutar como administrador**.
+Requiere **Windows 10 u 11** en la PC que avisa, y un celular en la
+misma WiFi.
+
+1. Bajar `AvisoComida-v1.0.0.zip` de la [última versión](https://github.com/Ayrton09/aviso-comida/releases/latest).
+2. Clic derecho en el zip → **Propiedades** → tildar **Desbloquear**.
+   Si no, Windows puede preguntar cada vez que arranca el aviso.
+3. Descomprimir la carpeta en un lugar donde no se borre, por ejemplo
+   `C:\AvisoComida`.
+4. Clic derecho en `Instalar.bat` → **Ejecutar como administrador**.
    Abre el puerto 8080 en el firewall (solo en redes privadas), deja
-   el aviso arrancando solo con Windows y lo prende.
-3. Anotar la dirección que muestra al final, por ejemplo
-   `http://192.168.0.49:8080`.
-4. Abrirla en el celular y, desde el menú del navegador, **Agregar a
-   pantalla principal**: queda como una app.
+   el aviso arrancando con Windows y lo prende.
+5. Abrir en el celular la dirección que muestra al final (por ejemplo
+   `http://192.168.1.50:8080`) y, desde el menú del navegador,
+   **Agregar a pantalla principal**: queda como una app.
 
-Conviene reservarle la IP a la PC en el router para que la dirección
-no cambie. Está explicado, paso a paso, en `LEEME.txt`.
+Conviene reservarle la IP a la PC en el router, así la dirección no
+cambia. El paso a paso está en `LEEME.txt`.
 
-Para sacarlo: `Desinstalar.bat` como administrador. Borra la regla del
-firewall y el arranque automático, y lo apaga.
+Para sacarlo: `Desinstalar.bat` como administrador. Lo apaga y borra
+la regla del firewall y el arranque automático.
 
 ## Si no anda
 
-Correr `Diagnostico.bat` en la PC de la oficina. Solo revisa, no
-cambia nada: si el programa está corriendo, si escucha en la red, la
-regla del firewall, si la red está marcada como *Pública*, si hay un
-antivirus con firewall propio y las IP de la PC. Al final resume qué
-arreglar.
+Correr `Diagnostico.bat` en la PC. Solo revisa, no cambia nada: si el
+programa está corriendo y escuchando en la red, la regla del firewall,
+si la red está como *Pública*, si hay un antivirus con firewall propio
+y las IP de la PC. Al final resume qué arreglar.
 
-Los problemas más comunes:
+Lo más común:
 
 - **La red de Windows está como Pública.** El firewall bloquea el
   aviso. Cambiarla a *Privada* en Configuración → Red e Internet.
-- **Antivirus con firewall propio** (Kaspersky, Norton, etc.). Un
+- **Un antivirus con firewall propio** (Kaspersky, Norton...). Un
   script de PowerShell que abre un puerto es justo lo que buscan.
   Agregar una exclusión para la carpeta y marcar la red como *de
   confianza* dentro del antivirus, que es una opción distinta de la de
   Windows.
-- **Cambió la IP de la PC.** La dirección nueva queda escrita en
+- **Cambió la IP de la PC.** La dirección actual siempre está en
   `Direccion.txt`, dentro de la carpeta.
 
-## Las frases
+## Personalizar
+
+### El nombre en la página
+
+Crear un `nombre.txt` al lado de `AvisoComida.ps1`, con solo el nombre
+(por ejemplo `Ana`), y la página dice "Avisar a Ana". Sin ese archivo
+dice "Aviso de comida". Se lee al arrancar: reiniciar la PC o correr
+`Instalar.bat` de nuevo.
+
+### Las frases
 
 Son los `sonido-comida-N.wav` de la carpeta. El programa usa todos los
-que encuentre al arrancar: para agregar una frase se pone un archivo
-más y para sacarla se borra, sin tocar código. Si se cambia la
-cantidad, hay que reiniciar el aviso (o la PC). Si solo se reemplazan
-los archivos con los mismos nombres, no hace falta.
+que encuentre: para agregar una frase se pone otro archivo y para
+sacarla se borra, sin tocar código. Si cambia la cantidad, hay que
+reiniciar el aviso; si solo se reemplazan, no.
 
-Las 7 actuales están hechas con las voces de Google (Gemini TTS:
-Sulafat, Algieba y Achird, con estilo rioplatense). Las anteriores,
-hechas con `edge-tts`, siguen en el historial de git.
+Sirve cualquier `.wav`, incluso uno grabado con el celular. Pero lo
+más cómodo es generarlas con las voces de Google.
 
-### Generar frases nuevas con las voces de Google
+### Generar frases con las voces de Google
 
-`Generar-Voces.py` crea las frases con `gemini-3.8-flash-tts`. Se
-corre en **otra** computadora: la PC de la oficina sigue sin usar
-internet y solo reproduce los `.wav`.
+`Generar-Voces.py` crea las frases con Gemini TTS
+(`gemini-3.8-flash-tts`). Se corre en **otra** computadora, con Python
+3.8+ y ffmpeg: la PC que avisa sigue sin usar internet.
 
-1. Sacar una clave en <https://aistudio.google.com/apikey>. Dejarla en
-   la variable de entorno `GEMINI_API_KEY` o en un archivo `.env` en
-   esta carpeta (`GEMINI_API_KEY=...`; está en el `.gitignore`).
-2. Escribir las frases en `frases-comida.txt`, una por línea:
-   `voz | estilo | texto`. El estilo dice cómo tiene que sonar, no se
-   lee en voz alta.
-3. Correr `python Generar-Voces.py`. Deja las frases en
-   `voces-nuevas/` para escucharlas antes de usarlas.
-4. Si gustan: `python Generar-Voces.py --instalar` reemplaza las de la
-   carpeta. Después se copian a la PC de la oficina.
+1. Sacar una clave gratis en <https://aistudio.google.com/apikey> y
+   dejarla en la variable de entorno `GEMINI_API_KEY`, o en un `.env`
+   en la carpeta (`GEMINI_API_KEY=...`; está en el `.gitignore`).
+2. Copiar `frases-comida.txt` como `frases-comida.ana.txt` (los
+   `frases-comida.*.txt` no se suben a git) y escribir las frases, una
+   por línea: `voz | estilo | texto`. El estilo dice cómo tiene que
+   sonar y no se lee en voz alta.
+3. `python Generar-Voces.py --frases frases-comida.ana.txt`. Deja las
+   frases en `voces-nuevas/frases-comida.ana/` para escucharlas.
+4. Si gustan, agregar `--instalar` para reemplazar las de la carpeta,
+   y copiarlas a la PC que avisa.
 
-Cada frase arranca con un pitido de dos tonos, tiene los silencios de
-las puntas recortados y el mismo volumen que las demás.
+Cada frase sale con un pitido de dos tonos adelante, sin silencios en
+las puntas y con el mismo volumen que las demás.
 
-El plan gratis da pocas voces por día (alrededor de 10, y unas 3 por
-minuto). Por eso el script guarda cada audio apenas llega, nunca
-vuelve a pedir una frase que ya tiene y, si Google corta por cupo, se
-detiene: al día siguiente se vuelve a correr y sigue donde quedó.
+El plan gratis da **10 voces por día**. El script guarda cada audio
+apenas llega, nunca vuelve a pedir una frase que ya tiene y, si Google
+corta, se detiene: al otro día se corre de nuevo y sigue donde quedó.
 
 | Opción | Qué hace |
 |---|---|
+| `--frases X` | Usa otra lista; cada una tiene su carpeta en `voces-nuevas/` |
 | `--max N` | Como mucho N pedidos en esta corrida |
 | `--rehacer N` | Vuelve a pedir la frase N (gasta cupo) |
 | `--solo-procesar` | Rearma pitido y volumen sin pedir nada a Google |
-| `--listar-voces` | Busca voces con acento argentino en la biblioteca extendida |
-| `--modelo X` | Usa otro modelo, por ejemplo `gemini-3.8-flash-lite-tts` |
+| `--listar-voces` | Busca voces con acento argentino |
+| `--modelo X` | Otro modelo, por ejemplo `gemini-3.8-flash-lite-tts` |
 | `--instalar` | Reemplaza las frases de la carpeta por las nuevas |
 
 ## Archivos
@@ -118,31 +132,28 @@ detiene: al día siguiente se vuelve a correr y sigue donde quedó.
 | `Desinstalar.bat` / `.ps1` | Revierte todo |
 | `Diagnostico.bat` / `.ps1` | Revisa por qué no anda, sin cambiar nada |
 | `sonido-comida-N.wav` | Las frases |
-| `Generar-Voces.py` | Genera las frases con las voces de Google (se corre en otra PC) |
+| `nombre.txt` | Opcional, no viene: el nombre para la página |
+| `Generar-Voces.py` | Genera frases con las voces de Google |
 | `frases-comida.txt` | Texto, voz y estilo de cada frase |
-| `LEEME.txt` | Instructivo completo para la familia, en castellano |
+| `LEEME.txt` | Instructivo completo, pensado para la familia |
 
 ## Cómo está hecho
 
 - **Servidor:** un `TcpListener` de .NET con un parser HTTP mínimo
-  hecho a mano. No usa `HttpListener` porque necesita una reserva de
-  URL (`netsh http add urlacl`) y permisos de administrador cada vez
-  que arranca. `TcpListener` escucha en cualquier interfaz sin
-  privilegios.
-- **Rutas:** `/` devuelve la página, `/avisar?m=comida` hace sonar el
-  aviso y `/salud` responde `ok` (la usan el instalador y el
-  diagnóstico).
-- **Audio:** se reproduce en un runspace aparte, así una frase de
-  cinco segundos no frena el servidor. Si llega otro toque mientras
-  suena, se ignora en vez de encimarse.
-- **Arranque oculto:** se hace con `wscript` + `.vbs`, porque
-  `powershell -WindowStyle Hidden` igual muestra la consola un
-  instante, y eso alcanza para sacar a un juego de pantalla completa.
-- **Todo en ASCII:** `AvisoComida.ps1` está escrito sin acentos ni
-  emojis, y los acentos de la página van como entidades HTML.
-  PowerShell 5.1 lee el archivo como ANSI si no tiene BOM, y el BOM se
-  pierde fácil al copiar o al editar con el Bloc de notas.
-- **Seguridad:** no hay contraseña. Cualquiera conectado a la WiFi de
-  casa puede hacer sonar el aviso, y no puede hacer nada más. El
-  firewall solo abre el puerto en redes privadas, así que la PC no
-  queda expuesta en una red pública.
+  hecho a mano. `HttpListener` necesitaría una reserva de URL (`netsh
+  http add urlacl`) y permisos de administrador; `TcpListener` escucha
+  en la red sin privilegios.
+- **Rutas:** `/` es la página, `/avisar?m=comida` hace sonar el aviso
+  y `/salud` responde `ok` (la usan el instalador y el diagnóstico).
+- **Audio:** suena en un runspace aparte, así una frase de cinco
+  segundos no frena el servidor. Si llega otro toque mientras suena,
+  se ignora en vez de encimarse.
+- **Arranque oculto:** con `wscript` y un `.vbs`, porque `powershell
+  -WindowStyle Hidden` igual muestra la consola un instante, y eso
+  alcanza para sacar a un juego de pantalla completa.
+- **ASCII puro:** `AvisoComida.ps1` no tiene acentos ni emojis; los de
+  la página van como entidades HTML. PowerShell 5.1 lee como ANSI un
+  archivo sin BOM, y el BOM se pierde fácil al copiar o editar.
+- **Seguridad:** no hay contraseña. Cualquiera en la WiFi de casa
+  puede hacer sonar el aviso, y nada más. El firewall abre el puerto
+  solo en redes privadas.

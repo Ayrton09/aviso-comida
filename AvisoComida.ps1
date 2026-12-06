@@ -181,7 +181,7 @@ $Pagina = @'
 <meta name="theme-color" content="#12151c">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Avisar a Walter</title>
+<title>__TITULO__</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23c62834'/%3E%3Ccircle cx='50' cy='50' r='27' fill='none' stroke='%23ffffff' stroke-width='7'/%3E%3Ccircle cx='50' cy='50' r='11' fill='%23ffffff'/%3E%3C/svg%3E">
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -221,7 +221,7 @@ $Pagina = @'
 </style>
 </head>
 <body>
-  <h1>Avisar a Walter</h1>
+  <h1>__TITULO__</h1>
   <p class="sub">Toc&aacute; el bot&oacute;n y suena la computadora</p>
 
   <button class="b" data-m="comida">
@@ -268,6 +268,24 @@ $Pagina = @'
 </body>
 </html>
 '@
+
+# ---------------------------------------------------------------------
+# Titulo de la pagina. Si al lado del script hay un nombre.txt con un
+# nombre (por ejemplo "Ana"), la pagina dice "Avisar a Ana"; si
+# no, un titulo generico. Se lee como UTF-8 a proposito, asi un nombre
+# con acentos sale bien, y se codifica para HTML.
+# ---------------------------------------------------------------------
+$Titulo = 'Aviso de comida'
+if ($PSScriptRoot) {
+    $archivoNombre = Join-Path $PSScriptRoot 'nombre.txt'
+    if (Test-Path $archivoNombre) {
+        try {
+            $nombre = ([System.IO.File]::ReadAllText($archivoNombre, [System.Text.Encoding]::UTF8)).Trim()
+            if ($nombre) { $Titulo = "Avisar a $nombre" }
+        } catch { }
+    }
+}
+$Pagina = $Pagina.Replace('__TITULO__', [System.Net.WebUtility]::HtmlEncode($Titulo))
 
 # ---------------------------------------------------------------------
 # Utilidades HTTP minimas

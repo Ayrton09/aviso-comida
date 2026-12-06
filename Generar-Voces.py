@@ -6,7 +6,7 @@ internet, solo reproduce los .wav que salen de aca.
 
 El plan gratis de Gemini da pocas voces por dia (alrededor de 10, y como
 mucho unas 3 por minuto). Por eso el script:
-  - guarda cada audio apenas lo recibe (en voces-nuevas/crudo/),
+  - guarda cada audio apenas lo recibe (en voces-nuevas/<lista>/crudo/),
   - nunca vuelve a pedir una frase que ya tiene,
   - si se acaba el cupo, se detiene y avisa: al otro dia lo corres de nuevo
     y sigue donde quedo.
@@ -18,6 +18,7 @@ Uso:
   python Generar-Voces.py --solo-procesar  rearma los .wav sin pedir nada
   python Generar-Voces.py --listar-voces   voces con acento argentino (no gasta cupo de voz)
   python Generar-Voces.py --instalar       pone las frases nuevas en lugar de las viejas
+  python Generar-Voces.py --frases otra.txt  usa otra lista de frases (con cualquier opcion)
 
 La clave se saca de https://aistudio.google.com/apikey y va en un archivo
 .env al lado de este script (no se sube a GitHub):
@@ -41,8 +42,10 @@ import wave
 from pathlib import Path
 
 CARPETA = Path(__file__).resolve().parent
+# Se ajustan en main() segun --frases: cada lista tiene su propia carpeta
+# en voces-nuevas/, asi los audios de una lista no se mezclan con otra.
 FRASES = CARPETA / "frases-comida.txt"
-SALIDA = CARPETA / "voces-nuevas"
+SALIDA = CARPETA / "voces-nuevas" / FRASES.stem
 CRUDO = SALIDA / "crudo"
 API = "https://generativelanguage.googleapis.com/v1beta"
 MODELO = "gemini-3.8-flash-tts"
@@ -239,12 +242,16 @@ def instalar(frases):
 
 # ---------------------------------------------------------------------------
 def main():
+    global FRASES, SALIDA, CRUDO
+
     try:
         sys.stdout.reconfigure(encoding="utf-8")
     except Exception:
         pass
 
     p = argparse.ArgumentParser(description="Genera las frases del aviso con Gemini TTS.")
+    p.add_argument("--frases", type=Path, default=FRASES,
+                   help="archivo con las frases (default frases-comida.txt)")
     p.add_argument("--max", type=int, default=0, help="como mucho N pedidos en esta corrida")
     p.add_argument("--pausa", type=float, default=21, help="segundos entre pedidos (default 21: 3 por minuto)")
     p.add_argument("--modelo", default=MODELO, help=f"modelo de Gemini (default {MODELO})")
@@ -254,6 +261,12 @@ def main():
     p.add_argument("--listar-voces", action="store_true", help="muestra voces con acento argentino")
     p.add_argument("--instalar", action="store_true", help="reemplaza las frases viejas por las nuevas")
     a = p.parse_args()
+
+    FRASES = a.frases if a.frases.is_absolute() else (Path.cwd() / a.frases)
+    if not FRASES.exists():
+        sys.exit(f"No existe el archivo de frases: {FRASES}")
+    SALIDA = CARPETA / "voces-nuevas" / FRASES.stem
+    CRUDO = SALIDA / "crudo"
 
     if not (a.listar_voces or a.instalar) and not shutil.which("ffmpeg"):
         sys.exit("No encuentro ffmpeg. Instalalo con:  winget install Gyan.FFmpeg")
@@ -309,8 +322,9 @@ def main():
     if faltan:
         print("Volve a correr el script para seguir.")
     else:
-        print(f"Estan todas en {SALIDA.name}/. Escuchalas y, si te gustan:")
-        print("  python Generar-Voces.py --instalar")
+        print(f"Estan todas en {SALIDA.relative_to(CARPETA)}. Escuchalas y, si te gustan:")
+        extra = "" if FRASES.name == "frases-comida.txt" else f" --frases {FRASES.name}"
+        print(f"  python Generar-Voces.py{extra} --instalar")
 
 
 if __name__ == "__main__":

@@ -10,11 +10,16 @@
 # El número de la frase es su orden en este archivo: la primera es
 # sonido-comida-1.wav, la segunda sonido-comida-2.wav, etc.
 # Las líneas que empiezan con # se ignoran.
+#
+# Para personalizarlas (por ejemplo, con el nombre de quien tiene que
+# escucharlas), conviene copiar este archivo como frases-comida.<nombre>.txt:
+# esos no se suben a git. Después:
+#   python Generar-Voces.py --frases frases-comida.<nombre>.txt
 
-Sulafat | cálida y tranquila, español rioplatense de Argentina con voseo | Walter, ya está la comida.
-Sulafat | cálida, sin apuro, español rioplatense de Argentina con voseo | Walter, la comida está servida. Vení cuando puedas.
-Algieba | amable y relajado, español rioplatense de Argentina con voseo | Ya está la comida, Walter. Guardá tranquilo y vení.
-Algieba | divertido, con una sonrisa, español rioplatense de Argentina con voseo | Ya está la comida, Walter. Pausá esa partida.
-Achird | alegre y cariñosa, español rioplatense de Argentina con voseo | Walter, está lista la comida. Te esperamos en la mesa.
-Algieba | simpático, español rioplatense de Argentina con voseo | Walter, la comida está en la mesa. Después seguís.
-Sulafat | cálida y paciente, español rioplatense de Argentina con voseo | La comida está en la mesa, Walter. Vení cuando termines.
+Sulafat | cálida y tranquila, español rioplatense de Argentina con voseo | ¡Ya está la comida!
+Sulafat | cálida, sin apuro, español rioplatense de Argentina con voseo | La comida está servida. Vení cuando puedas.
+Algieba | amable y relajado, español rioplatense de Argentina con voseo | Ya está la comida. Guardá tranquilo y vení.
+Algieba | divertido, con una sonrisa, español rioplatense de Argentina con voseo | Ya está la comida. Pausá esa partida.
+Achird | alegre y cariñosa, español rioplatense de Argentina con voseo | Está lista la comida. Te esperamos en la mesa.
+Algieba | simpático, español rioplatense de Argentina con voseo | La comida está en la mesa. Después seguís.
+Sulafat | cálida y paciente, español rioplatense de Argentina con voseo | A comer, que se enfría. Vení cuando termines.

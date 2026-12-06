@@ -31,3 +31,7 @@ id_ed25519*
 
 # Frases generadas para escuchar antes de instalarlas, y los audios crudos de Google.
 voces-nuevas/
+
+# Configuracion personal: frases con nombres propios y el nombre de la pagina.
+frases-comida.*.txt
+nombre.txt
