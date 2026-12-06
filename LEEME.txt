@@ -1,17 +1,18 @@
 =====================================================================
   AVISO COMIDA
-  Tu mamá toca un botón en el celular y la compu de la oficina suena.
+  Tocás un botón en el celular y la PC de la otra habitación
+  avisa en voz alta que la comida está lista.
 =====================================================================
 
 Cómo funciona
 -------------
-En la PC de la oficina queda corriendo un programita chiquito que
-escucha en la red de casa. El celular abre una página con botones
-grandes; al tocar uno, la PC hace sonar una alarma.
+En la PC que tiene que sonar queda corriendo un programita chiquito
+que escucha en la red de casa. El celular abre una página con un
+botón; al tocarlo, la PC habla.
 
 SOLO SUENA. No aparece ninguna ventana, ni cartel, ni notificación,
-justamente para no interrumpir el juego ni robarle el foco a lo que
-esté haciendo en pantalla.
+justamente para no interrumpir un juego ni robarle el foco a lo que
+se esté haciendo en pantalla.
 
 No usa internet, no necesita cuentas ni apps, y no manda nada afuera
 de la casa. Todo pasa entre el celular y la PC por la WiFi.
@@ -38,8 +39,8 @@ Si alguna no te gusta, borrá el archivo y listo: el script usa las que
 encuentre. Podés dejar 3, dejar 7, o agregar una octava.
 
 Para que las frases digan el nombre de quien tiene que escucharlas,
-hay que generarlas de nuevo con Generar-Voces.py (ver README.md), o
-grabarlas uno mismo.
+hay que generarlas de nuevo con Generar-Voces.py (está en el código
+fuente, explicado en el README), o grabarlas uno mismo.
 
 Para que la página del celular diga "Avisar a <nombre>", crear en la
 carpeta un archivo nombre.txt que tenga solo el nombre (por ejemplo:
@@ -47,47 +48,52 @@ Ana) y reiniciar la PC. Sin ese archivo, dice "Aviso de comida".
 
 
 =====================================================================
-  PASO 1 - En la PC de la oficina (una sola vez)
+  PASO 1 - En la PC que tiene que sonar (una sola vez)
 =====================================================================
 
-1. Copiar TODA esta carpeta a la PC de tu papá.
-   Un buen lugar:  C:\AvisoComida
-   (evitar dejarla en Descargas o en el escritorio de otro usuario)
+1. Si bajaste el .zip de internet: antes de descomprimirlo, clic
+   derecho en el zip > Propiedades > tildar "Desbloquear" > Aceptar.
+   Si no, Windows puede preguntar cada vez que arranca el aviso.
 
-2. Clic derecho en  Instalar.bat  >  "Ejecutar como administrador".
+2. Copiar TODA esta carpeta a esa PC.
+   Un buen lugar:  C:\AvisoComida
+   (evitar dejarla en Descargas, que a veces se limpia sola)
+
+3. Clic derecho en  Instalar.bat  >  "Ejecutar como administrador".
    Aceptar el cartel azul de Windows.
 
-3. Al terminar, la ventana muestra la dirección. En esta casa la PC
-   de la oficina tiene la IP fija 192.168.0.49, así que tiene que
-   decir:
+4. Al terminar, la ventana muestra la dirección para el celular. Es
+   algo así:
 
-       http://192.168.0.49:8080
+       http://192.168.1.50:8080
 
-   Si muestra otra cosa, algo pasó con la reserva de IP en el router:
-   usá la que muestre y revisá el router después.
+   Anotala: los números van a ser otros, los de tu PC. Si después
+   cambian, la dirección actual siempre queda en el archivo
+   Direccion.txt, en esta carpeta.
 
 Eso deja el aviso andando y configurado para arrancar solo cada vez
 que se prende la PC.
 
 
 =====================================================================
-  PASO 2 - En el celular de tu mamá (una sola vez)
+  PASO 2 - En el celular (una sola vez)
 =====================================================================
 
 1. Conectar el celular a la MISMA WiFi de casa.
 
-2. Abrir Chrome y escribir:
+2. Abrir el navegador (Chrome, por ejemplo) y escribir la dirección
+   que anotaste, sin el http:// (el navegador lo agrega solo):
 
-       192.168.0.49:8080
+       192.168.1.50:8080
 
-   (no hace falta poner el http://, Chrome lo agrega solo)
-   Deberían aparecer los botones.
+   Debería aparecer el botón.
 
 3. Tocar los 3 puntitos (arriba a la derecha) >
    "Agregar a pantalla principal"  /  "Instalar aplicación".
+   En iPhone: botón Compartir > "Agregar a inicio".
 
-Queda un ícono en la pantalla de inicio. Lo toca, aparecen los
-botones, toca "¡La comida está lista!" y listo.
+Queda un ícono en la pantalla de inicio. Se toca, aparece el botón,
+se toca "¡La comida está lista!" y listo.
 
 
 =====================================================================
@@ -116,8 +122,9 @@ Y también permitir la aplicación en:
 probá primero solo con la exclusión de carpeta.)
 
 Ojo: el antivirus también puede tener su propio firewall, aparte del
-de Windows. Si sigue sin andar, buscá en Kaspersky la sección de
-Firewall / Red y permití las conexiones entrantes al puerto 8080.
+de Windows. Si sigue sin andar, buscá en el antivirus la sección de
+Firewall / Red, marcá la red de casa como "de confianza" y permití
+las conexiones entrantes al puerto 8080.
 
 
 =====================================================================
@@ -134,8 +141,8 @@ a la PC en el router:
     http://192.168.0.1) con el usuario y clave que están en la
     etiqueta del aparato.
   - Buscar "DHCP" > "Reserva de IP" / "IP estática" / "DHCP binding".
-  - Elegir la PC de la oficina de la lista y fijarle la IP que
-    mostró el instalador.
+  - Elegir la PC de la lista y fijarle la IP que mostró el
+    instalador.
 
 Solución rápida mientras tanto: en la PC, abrir el archivo
 Direccion.txt de esta carpeta; ahí siempre está la dirección
@@ -168,7 +175,7 @@ Desde la misma PC, abrir el navegador en:
 
     http://localhost:8080
 
-Tocar un botón: debería sonar.
+Tocar el botón: debería sonar.
 
 
 =====================================================================
@@ -198,7 +205,8 @@ puede usar cualquier conversor online, o el Grabador de sonidos de
 Windows.
 
 Después de agregar o sacar archivos, reiniciar la PC (o correr
-Instalar.bat otra vez) para que tome los cambios.
+Instalar.bat otra vez) para que tome los cambios. Si solo reemplazás
+un archivo por otro con el mismo nombre, no hace falta.
 
 
 =====================================================================
@@ -209,7 +217,7 @@ Todo lo demás está en AvisoComida.ps1, se abre con el Bloc de notas:
 
 - Cuántas veces se repite cada sonido: la tabla $Mensajes, el campo
   'Veces'.
-- El texto de los botones: más abajo, en la sección de la página.
+- El texto del botón: más abajo, en la sección de la página.
 - El puerto: se cambia con  -Puerto 9000  al llamar al script.
   Si lo cambiás, hay que correr Instalar.bat de nuevo.
 
@@ -234,6 +242,9 @@ automático. Después se puede borrar la carpeta.
   Si no anda
 =====================================================================
 
+Primero: doble clic en  Diagnostico.bat , en la PC. Revisa todo lo de
+abajo solo, sin cambiar nada, y al final dice qué arreglar.
+
 "No se pudo avisar / no carga la página"
 
   - ¿El celular está en la MISMA WiFi? (no en datos móviles, y no en
@@ -249,7 +260,7 @@ automático. Después se puede borrar la carpeta.
 "Carga la página y dice Aviso enviado, pero no suena"
 
   - Revisar el volumen y el Mezclador de volumen (ver más arriba).
-  - Si usa auriculares, el sonido sale por los auriculares.
+  - Si se usan auriculares, el sonido sale por los auriculares.
   - Probar desde la propia PC con http://localhost:8080
 
 "No arranca solo al prender la PC"
